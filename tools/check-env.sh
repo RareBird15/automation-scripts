@@ -2,7 +2,7 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
-REPO_ROOT="$(cd -- "$SCRIPT_DIR/../.." && pwd)"
+REPO_ROOT="$(cd -- "$SCRIPT_DIR/.." && pwd)"
 PATHS_ENV="$SCRIPT_DIR/paths.env"
 
 if [[ -f "$PATHS_ENV" ]]; then
@@ -10,7 +10,6 @@ if [[ -f "$PATHS_ENV" ]]; then
 	source "$PATHS_ENV"
 fi
 
-WSL_PROD_DIR="${WSL_PROD_DIR:-$HOME}"
 WIN_PROD_DIR="${WIN_PROD_DIR:-/mnt/c/Users/windows11/Documents/pc-backups}"
 BACKUP_ROOT_WINDOWS_MNT="${BACKUP_ROOT_WINDOWS_MNT:-/mnt/c/Users/Windows11/Documents/wsl-backups}"
 
@@ -18,7 +17,7 @@ CREATE_MISSING=0
 
 usage() {
 	cat <<'EOF'
-Validate environment and paths used by deploy/sync and backup scripts.
+Validate environment and paths used by backup scripts.
 
 Usage:
 	deploy/bash/check-env.sh [--create-missing] [--help]
@@ -94,17 +93,14 @@ check_dir() {
 }
 
 printf 'Using configuration:\n'
-printf '  WSL_PROD_DIR=%s\n' "$WSL_PROD_DIR"
 printf '  WIN_PROD_DIR=%s\n' "$WIN_PROD_DIR"
 printf '  BACKUP_ROOT_WINDOWS_MNT=%s\n' "$BACKUP_ROOT_WINDOWS_MNT"
 
-check_file "$REPO_ROOT/backup/bash/backup-packages.sh" 'Repo source script'
-check_file "$REPO_ROOT/backup/bash/backup-rsync-home.sh" 'Repo source script'
-check_file "$REPO_ROOT/backup/bash/.backup-excludes" 'Repo excludes file'
-check_file "$REPO_ROOT/backup/powershell/export-apps.ps1" 'Repo source script'
+check_file "$REPO_ROOT/backup/export-apps.sh" 'Repo source script'
+check_file "$REPO_ROOT/backup/backup-rsync-home.sh" 'Repo source script'
+check_file "$REPO_ROOT/backup/.backup-excludes" 'Repo excludes file'
 
-check_dir "$WSL_PROD_DIR" 'WSL production directory'
-check_dir "$WIN_PROD_DIR" 'Windows production directory mount'
+check_dir "$WIN_PROD_DIR" 'Windows backup output directory'
 check_dir "$BACKUP_ROOT_WINDOWS_MNT" 'WSL backup root directory'
 
 if ((errors > 0)); then

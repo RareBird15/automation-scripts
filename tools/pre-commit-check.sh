@@ -2,7 +2,7 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
-REPO_ROOT="$(cd -- "$SCRIPT_DIR/../.." && pwd)"
+REPO_ROOT="$(cd -- "$SCRIPT_DIR/.." && pwd)"
 
 run_step() {
 	local label="$1"
@@ -14,12 +14,10 @@ run_step() {
 run_step 'Validate config and required paths' "$SCRIPT_DIR/check-env.sh"
 
 printf '\n==> Validate shell script syntax\n'
-for f in "$REPO_ROOT"/backup/bash/*.sh "$REPO_ROOT"/deploy/bash/*.sh; do
+for f in "$REPO_ROOT"/backup/*.sh "$REPO_ROOT"/tools/*.sh; do
 	bash -n "$f"
 done
 printf '[ok] Bash syntax check passed\n'
-
-run_step 'Preview release workflow' "$SCRIPT_DIR/release.sh" --sync-dry-run --dry-run
 
 if git -C "$REPO_ROOT" rev-parse --is-inside-work-tree >/dev/null 2>&1; then
 	run_step 'Review repository status' git -C "$REPO_ROOT" status

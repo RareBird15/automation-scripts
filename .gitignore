@@ -3,10 +3,6 @@
 *.tmp
 *.temp
 
-# Backup artifacts created by deploy script
-*.bak
-*.bak.*
-
 # OS/editor noise
 .DS_Store
 Thumbs.db

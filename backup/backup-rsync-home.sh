@@ -2,8 +2,8 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
-REPO_ROOT="$(cd -- "$SCRIPT_DIR/../.." && pwd)"
-PATHS_ENV="$REPO_ROOT/deploy/bash/paths.env"
+REPO_ROOT="$(cd -- "$SCRIPT_DIR/.." && pwd)"
+PATHS_ENV="$REPO_ROOT/tools/paths.env"
 
 if [[ -f "$PATHS_ENV" ]]; then
 	# shellcheck source=/dev/null
