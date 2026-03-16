@@ -3,7 +3,7 @@ default:
     @just --list
 
 # Export Linux package lists and Windows app lists (winget + installed programs)
-backup:
+export-apps:
     bash backup/export-apps.sh
 
 # Back up home directory with rsync

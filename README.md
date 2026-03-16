@@ -121,7 +121,7 @@ just
 ### Export app and package lists
 
 ```bash
-just backup
+just export-apps
 ```
 
 ### Back up home directory
