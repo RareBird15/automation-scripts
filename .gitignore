@@ -1,0 +1,17 @@
+# Logs and temporary files
+*.log
+*.tmp
+*.temp
+
+# Backup artifacts created by deploy script
+*.bak
+*.bak.*
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+.vscode/*
+
+# Python cache (in case future scripts use Python)
+__pycache__/
+*.pyc
