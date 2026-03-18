@@ -104,7 +104,7 @@ environment variables before the command.
 Variables:
 
 - `WIN_PROD_DIR` — where `export-apps.sh` writes WinGet and installed programs exports
-  (default: `/mnt/c/Users/windows11/Documents/pc-backups`)
+  (default: `/mnt/c/Users/Windows11/Documents/pc-backups`)
 - `BACKUP_ROOT_WINDOWS_MNT` — root used by backup scripts for `home/`, `logs/`, and
   `package-lists/` (default: `/mnt/c/Users/Windows11/Documents/wsl-backups`)
 

@@ -10,8 +10,9 @@ if [[ -f "$PATHS_ENV" ]]; then
 	source "$PATHS_ENV"
 fi
 
-WIN_PROD_DIR="${WIN_PROD_DIR:-/mnt/c/Users/windows11/Documents/pc-backups}"
+WIN_PROD_DIR="${WIN_PROD_DIR:-/mnt/c/Users/Windows11/Documents/pc-backups}"
 BACKUP_ROOT_WINDOWS_MNT="${BACKUP_ROOT_WINDOWS_MNT:-/mnt/c/Users/Windows11/Documents/wsl-backups}"
+EXPORT_HOSTNAME="${EXPORT_HOSTNAME:-}"
 
 CREATE_MISSING=0
 
@@ -61,6 +62,25 @@ fail() {
 	errors=$((errors + 1))
 }
 
+resolve_hostname() {
+	if [[ -n "$EXPORT_HOSTNAME" ]]; then
+		printf '%s\n' "$EXPORT_HOSTNAME"
+		return
+	fi
+
+	if command -v hostname >/dev/null 2>&1; then
+		hostname
+		return
+	fi
+
+	if [[ -r /proc/sys/kernel/hostname ]]; then
+		head -n 1 /proc/sys/kernel/hostname
+		return
+	fi
+
+	uname -n 2>/dev/null || printf 'unknown\n'
+}
+
 check_file() {
 	local path="$1"
 	local label="$2"
@@ -93,11 +113,19 @@ check_dir() {
 }
 
 printf 'Using configuration:\n'
+printf '  HOSTNAME=%s\n' "$(resolve_hostname)"
 printf '  WIN_PROD_DIR=%s\n' "$WIN_PROD_DIR"
 printf '  BACKUP_ROOT_WINDOWS_MNT=%s\n' "$BACKUP_ROOT_WINDOWS_MNT"
 
 check_file "$REPO_ROOT/backup/export-apps.sh" 'Repo source script'
 check_file "$REPO_ROOT/backup/backup-rsync-home.sh" 'Repo source script'
+
+if ((errors == 0)); then
+	printf '\n[ok] Environment check passed\n'
+else
+	printf '\n[fail] Environment check failed with %d error(s)\n' "$errors" >&2
+	exit 1
+fi
 check_file "$REPO_ROOT/backup/.backup-excludes" 'Repo excludes file'
 
 check_dir "$WIN_PROD_DIR" 'Windows backup output directory'
