@@ -155,6 +155,18 @@ else
 	log "Skipped cargo export: cargo not found"
 fi
 
+if command -v code >/dev/null 2>&1; then
+	run_export "VS Code extensions" "$PKGDEST/vscode-extensions.txt" code --list-extensions --show-versions
+fi
+
+if command -v code-insiders >/dev/null 2>&1; then
+	run_export "VS Code Insiders extensions" "$PKGDEST/vscode-insiders-extensions.txt" code-insiders --list-extensions --show-versions
+fi
+
+if ! command -v code >/dev/null 2>&1 && ! command -v code-insiders >/dev/null 2>&1; then
+	log "Skipped VS Code extension export: code/code-insiders not found"
+fi
+
 # ---- Windows package lists (via WSL interop) ----
 # winget.exe and powershell.exe are called through the Windows interop layer.
 # wslpath -w converts a /mnt/c/... path to C:\... format for Windows tools.
@@ -244,7 +256,7 @@ register_temp_file "$TOOL_VERSIONS_TEMP"
 {
 	printf 'timestamp=%s\n' "$(date -Iseconds)"
 
-	for tool in python node npm pnpm pipx cargo rustc pacman; do
+	for tool in python node npm pnpm pipx cargo rustc pacman code code-insiders; do
 		if command -v "$tool" >/dev/null 2>&1; then
 			version="$("$tool" --version 2>/dev/null | sed -n '1p' || true)"
 			if [[ -n "$version" ]]; then
